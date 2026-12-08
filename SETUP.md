@@ -72,23 +72,30 @@ for you. The playtest post is tied to your session, so make a real post instead.
    npm run deploy
    ```
 
-   This runs typecheck + lint, then `devvit upload`. If it asks for an app name, accept
-   **sway**. When it finishes, your app listing exists at:
+   This runs typecheck + lint, then `devvit upload`. The app is named **sway-game**
+   (the name `sway` was taken). When it finishes, your app listing exists at:
 
    ```
-   https://developers.reddit.com/apps/sway
+   https://developers.reddit.com/apps/sway-game
    ```
 
-2. Open that page → **Install app** (or "Install to a subreddit") → choose the subreddit
-   you want to use. Use your `sway_dev` subreddit, or create a public one, e.g.
-   `r/SwayGame`.
+2. **Important:** the playtest subreddit (`r/sway_game_dev`) is **private**, so judges
+   cannot use it. Create a public community for the demo:
 
-3. Go to that subreddit. As a moderator you now have a menu item:
-   **Create today's SWAY post**. Click it.
+   - Open https://www.reddit.com/subreddits/create
+   - Name: `SwayGame` (or anything you like), type: **Public**
+   - Create it.
 
-4. It opens a new custom post. Copy that post's URL — this is your **demo post**.
+3. Open your app page → **Add to community** → choose the public subreddit you just
+   created → install.
 
-5. Open the demo post **in a private/incognito window** (not logged in as you) and play
+4. Go to that subreddit. You now have a moderator menu item:
+   **Create today's SWAY post**. Click it. (The install trigger may already have made
+   one — use that post if it is there.)
+
+5. The post opens. Copy its URL from the address bar — this is your **demo post**.
+
+6. Open the demo post **in a private/incognito window** (not logged in as you) and play
    one question. If it plays, judges can play it.
 
 - [ ] Demo post plays in incognito.
@@ -103,8 +110,8 @@ Use `submission/devpost.md` for the text, and these two links:
 
 | Devpost field | Value |
 |---|---|
-| App listing | `https://developers.reddit.com/apps/sway` |
-| Demo post | the URL from step 3.4 |
+| App listing | `https://developers.reddit.com/apps/sway-game` |
+| Demo post | the URL from step 3.5 |
 | Thumbnail | `submission/thumbnail.png` |
 | Video (optional but strongly recommended) | 60-second screen recording of step 2 |
 

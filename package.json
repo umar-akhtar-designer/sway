@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "sway",
+  "name": "sway-game",
   "version": "0.0.0",
   "license": "BSD-3-Clause",
   "type": "module",
@@ -45,5 +45,5 @@
     "typescript-eslint": "8.72.2",
     "vite": "8.3.7"
   },
-  "description": "SWAY \u2014 five daily questions, one crowd. A daily social-prediction game for Reddit."
+  "description": "SWAY — five daily questions, one crowd. A daily social-prediction game for Reddit."
 }
