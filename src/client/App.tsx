@@ -235,6 +235,26 @@ export function App() {
             ))}
           </div>
 
+          <details className="recap">
+            <summary>See all five answers</summary>
+            <ol>
+              {daily.questions.map((q) => {
+                const sp = split(daily.tallies[q.id]);
+                const maj: Option = sp.a >= sp.b ? 'a' : 'b';
+                const hit = daily.answers[q.id] === maj;
+                const picked = daily.answers[q.id] === 'a' ? q.a : q.b;
+                const pctPicked = daily.answers[q.id] === 'a' ? sp.a : sp.b;
+                return (
+                  <li key={q.id}>
+                    <span className={`mk ${hit ? 'good' : 'bad'}`}>{hit ? '✓' : '✕'}</span>
+                    <span className="rt">{picked}</span>
+                    <span className="rp">{pctPicked}%</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </details>
+
           <div className="streakbox">
             <span style={{ fontSize: 20 }}>🔥</span>
             <div>
@@ -285,7 +305,6 @@ export function App() {
             <span>Day {daily.dayNumber}</span>
           </div>
           <div className="meta">
-            <span className="pill">{index + 1}/{daily.questions.length}</span>
             <span className="pill">🔥 {daily.streak}</span>
           </div>
         </div>
@@ -321,13 +340,19 @@ export function App() {
                 disabled={answered || busy}
                 aria-pressed={picked}
               >
-                <div className="fill" style={{ width: answered ? `${p}%` : '0%' }} />
                 <span className="key">{i + 1}</span>
-                <span className="label">
-                  {text}
-                  {picked ? <span className="flag"> · you</span> : null}
-                </span>
-                {answered ? <span className="pct">{p}%</span> : null}
+                <span className="label">{text}</span>
+                {answered ? (
+                  <span className="pct">
+                    {p}%
+                    <em className={picked ? 'you on' : 'you'}>{picked ? 'you' : '\u00a0'}</em>
+                  </span>
+                ) : null}
+                {answered ? (
+                  <span className="meter" aria-hidden="true">
+                    <i style={{ width: `${p}%` }} />
+                  </span>
+                ) : null}
               </button>
             );
           })}

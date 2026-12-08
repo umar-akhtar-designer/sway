@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- entry point, not a reusable module */
 import './index.css';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
